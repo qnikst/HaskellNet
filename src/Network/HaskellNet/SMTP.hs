@@ -77,7 +77,7 @@ module Network.HaskellNet.SMTP
 
 import Network.HaskellNet.BSStream
 import qualified Data.ByteString.Char8 as BS
-import Network.BSD (getHostName)
+import qualified Network.BSD as BSD (getHostName)
 import Network.Socket
 import Network.Compat
 
@@ -185,7 +185,7 @@ connectStream st =
        unless (code1 == 220) $ do
          bsClose st
          throwIO $ UnexpectedGreeting code1
-       senderHost <- T.pack <$> getHostName
+       senderHost <- T.pack <$> BSD.getHostName
        msg <- tryCommand (SMTPC st []) (EHLO senderHost) 3 [250]
        return (SMTPC st (tail $ BS.lines msg))
 
